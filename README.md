@@ -32,13 +32,16 @@ $1,000 starting capital.
 - `main.py` — the bot (dual-mode, bars-replay/v1 protocol)
 - `schedule.json` — exact-DP dev schedule (1,439 bars)
 - `vendor/makefun_bars.py` — vendored protocol SDK from the kit
-- `test_bot.py` — protocol test: dev window + both race sub-windows
-- `analysis/` — research scripts (DP solver, race engine sweeps, simulator)
+
+Research + verification scripts live outside the entry, in
+`../btc-race-24h-20261202-1800-work/` (`test_bot.py`, `analysis/` with the DP
+solver, race engine sweeps and simulator), so the submitted repository holds
+only what the bot needs to run.
 
 ## Verify locally
 
 ```sh
-python3 test_bot.py
+python3 ../btc-race-24h-20261202-1800-work/test_bot.py
 # bars.json net $77.907524 trades 993 ... | expect dev +$77.907524
 # bars.json net $3.524421 ... | expect race A +$3.52
 # bars1201.json net $7.447374 ... | expect race B +$7.45
